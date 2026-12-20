@@ -13,5 +13,14 @@ fn main() {
 
     let d = science_symbolic::simplify(3, 7, 4, 0, 0);
     assert(d.ok && d.is_const && d.constant == 7);
+
+    let bad_op = science_symbolic::simplify(9, 1, 0, 0, 0);
+    assert(!bad_op.ok && bad_op.rc == 1);
+    assert(science_symbolic::symbolic_diagnostic(0) == "ok");
+    assert(science_symbolic::symbolic_diagnostic(1) == "invalid symbolic operator");
+    let sub = science_symbolic::simplify(1, 5, 3, 2, 1);
+    assert(sub.ok && !sub.is_const && sub.coeff == 3 && sub.constant == 2);
+    let mul = science_symbolic::simplify(2, 0, 3, 2, 4);
+    assert(mul.ok && !mul.is_const && mul.coeff == 6 && mul.constant == 12);
     print("E2E OK");
 }
