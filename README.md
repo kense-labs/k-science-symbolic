@@ -1,6 +1,6 @@
 # k-science-symbolic
 
-K1637 · 符号表达式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1637 · 符号表达式 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 符号线性表达式（ax + b）代数化简器，支持常数折叠、零元与单位元消去及等价求值验证。
 
@@ -11,7 +11,7 @@ K1637 · 符号表达式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import science_symbolic;`：
 
 ```sh
-k add kense-labs/k-science-symbolic --version "^0.1.0"
+k add kense-labs/k-science-symbolic --version "^0.1.1"
 k lock
 k audit
 ```
