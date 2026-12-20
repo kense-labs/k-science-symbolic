@@ -1,7 +1,7 @@
 namespace science_symbolic;
 
 import std;
-import .internal.core;
+import .internal.science_symbolic_core;
 
 struct SymLinear {
     ok:       bool = false,
@@ -45,5 +45,5 @@ fn simplify(op: i64, a1: i64, b1: i64, a2: i64, b2: i64) -> SymLinear {
 }
 
 fn eval_sym(s: SymLinear&, x: i64) -> i64 {
-    return core::eval_linear(s.coeff, s.constant, x);
+    return science_symbolic_core::eval_linear(s.coeff, s.constant, x);
 }
