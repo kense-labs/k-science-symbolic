@@ -11,14 +11,14 @@ struct SymLinear {
     is_const: bool = false,
 }
 
-fn symbolic_diagnostic(rc: i64) -> const u8[:] {
+inline fn symbolic_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid symbolic operator"; }
     return "non-linear product unsupported in linear ring";
 }
 
 // Combines (a1*x + b1) <op> (a2*x + b2): op 0=ADD, 1=SUB, 2=MUL(at least one const), 3=DERIV
-fn simplify(op: i64, a1: i64, b1: i64, a2: i64, b2: i64) -> SymLinear {
+inline fn simplify(op: i64, a1: i64, b1: i64, a2: i64, b2: i64) -> SymLinear {
     if op < 0 || op > 3 {
         return SymLinear { ok: false, rc: 1, .. };
     }
@@ -44,6 +44,6 @@ fn simplify(op: i64, a1: i64, b1: i64, a2: i64, b2: i64) -> SymLinear {
     return SymLinear { ok: true, rc: 0, coeff: 0, constant: a1, is_const: true };
 }
 
-fn eval_sym(s: SymLinear&, x: i64) -> i64 {
+inline fn eval_sym(s: SymLinear&, x: i64) -> i64 {
     return science_symbolic_core::eval_linear(s.coeff, s.constant, x);
 }
